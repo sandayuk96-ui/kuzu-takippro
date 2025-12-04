@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuzu Takip - Entegre</title>
+
+<style>
+/* Değişkenler */
+:root {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --card: #1e1e1e;
+    --accent: #bb86fc;
+    --button: #03dac6;
+}
+
+/* Temalar */
+.theme-canli {
+    --bg: #ffffff;
+    --text: #000;
+    --card: #fffaf4;
+    --accent: #ff4081;
+    --button: #00bcd4;
+}
+
+.theme-karanlik {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --card: #1e1e1e;
+    --accent: #bb86fc;
+    --button: #03dac6;
+}
+
+.theme-soft {
+    --bg: #f7efe5;
+    --text: #3d3d3d;
+    --card: #fff8f0;
+    --accent: #c58940;
+    --button: #f2c894;
+}
+
+/* Genel Stil */
+body {
+    font-family: Arial;
+    padding: 15px;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+}
+
+h2, h3, h4 {
+    color: var(--accent);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 20px 0;
+}
+
+/* Kartlar */
+.card {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    margin-top: 15px;
+}
+
+/* Form Elemanları */
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 10px;
+    border: 1px solid #333;
+    background: var(--card);
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.row2 {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0;
+}
+
+.row2 > div {
+    flex: 1;
+}
+
+/* Butonlar */
+button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: var(--button);
+    color: #121212;
+    border: none;
+    margin: 5px 0;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-block;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.fotoBtn {
+    display: block;
+    background: #ff7043;
+    color: #121212;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+/* Liste Öğeleri */
+.liste-item {
+    padding: 12px;
+    border-radius: 10px;
+    margin: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #333;
+    cursor: pointer;
+    background: var(--card);
+    transition: all 0.2s ease;
+}
+
+.liste-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Özel Durum Renkleri */
+.ikiz-renk { 
+    background-color: #00ff00 !important; 
+    color: #000 !important; 
+}
+
+.ucuz-renk { 
+    background-color: #ffb74d !important; 
+    color: #000 !important; 
+}
+
+.olu-renk { 
+    background-color: #888888 !important; 
+    color: #fff !important; 
+}
+
+/* Detay Butonları */
+.detay-butonlar {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.duzenle-btn {
+    background: #66bb6a;
+    color: #121212;
+}
+
+.sil-btn {
+    background: #ef5350;
+    color: #121212;
+}
+
+/* Mesajlar */
+.message {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: bold;
+    color: #121212;
+}
+
+.success {
+    background: #66bb6a;
+}
+
+.error {
+    background: #ef5350;
+}
+
+/* Resim */
+img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 12px;
+    border: 1px solid #444;
+}
+
+/* Tema Butonu */
+#temaBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+#temaMenu {
+    position: fixed;
+    bottom: 70px;
+    right: 20px;
+    background: var(--card);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 998;
+    width: 180px;
+}
+
+/* Ayar Paneli */
+#ayarBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+#ayarPanel {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    width: 250px;
+    background: var(--card);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 998;
+}
+
+/* Arama */
+#aramaKuzu, #aramaKoyun, #aramaKoc {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Fotoğraf Inputu */
+#foto {
+    display: none;
+}
+
+/* Listelerde scroll */
+.liste-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+/* Detay kartına otomatik scroll için */
+.scroll-to-detail {
+    scroll-margin-top: 20px;
+}
+
+/* Sayı kartları */
+.sayi-karti {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+</style>
+</head>
+<body class="theme-karanlik">
+
+<!-- Tema Butonu -->
+<div id="temaBtn" onclick="temaMenuAc()">🎨</div>
+
+<!-- Tema Menüsü -->
+<div id="temaMenu" style="display:none;">
+    <h4 style="margin-top:0;">Tema Seç</h4>
+    <button onclick="temaDegistir('theme-karanlik')">🌑 Karanlık</button>
+    <button onclick="temaDegistir('theme-canli')">🌈 Canlı</button>
+    <button onclick="temaDegistir('theme-soft')">🍃 Soft</button>
+</div>
+
+<!-- Ayar Butonu -->
+<div id="ayarBtn" onclick="ayarlarGoster()">⚙️</div>
+
+<!-- Ayar Paneli -->
+<div id="ayarPanel" style="display:none;">
+    <h3 style="margin-top:0; color:var(--accent);">Ayarlar</h3>
+    <button onclick="veriYedekle()" style="width:100%; margin-bottom:10px;">
+        📤 Yedek Al (JSON)
+    </button>
+    <label style="width:100%; display:block; background:#444; color:white; 
+           padding:10px; text-align:center; border-radius:10px; cursor:pointer;">
+        📥 Yedek Yükle
+        <input type="file" id="yedekDosya" accept=".json" style="display:none"
+               onchange="veriYukle(event)">
+    </label>
+    <button onclick="ayarlarGoster()" 
+            style="width:100%; background:#ef5350; color:white; margin-top:10px;">
+        Kapat
+    </button>
+</div>
+
+<!-- Ana Başlık -->
+<h2>🐑 Kuzu Takip Sistemi</h2>
+
+<!-- Kayıt Formu -->
+<div class="card">
+    <label>Tür Seç</label>
+    <select id="tur">
+        <option value="kuzu">Kuzu</option>
+        <option value="koyun">Koyun</option>
+        <option value="koc">Koç</option>
+    </select>
+
+    <label>İkizlik & Cinsiyet</label>
+    <div class="row2">
+        <div>
+            <select id="ikizlik">
+                <option value="tek">Tek</option>
+                <option value="ikiz">İkiz</option>
+                <option value="ucuz">Üçüz</option>
+            </select>
+        </div>
+        <div>
+            <select id="cinsiyet">
+                <option value="erkek">Erkek</option>
+                <option value="disi">Dişi</option>
+            </select>
+        </div>
+    </div>
+
+    <label>İsim & Doğum Tarihi</label>
+    <div class="row2">
+        <div><input id="isim" placeholder="Hayvan adı"></div>
+        <div><input id="dogum" type="date"></div>
+    </div>
+
+    <label>Anne & Baba</label>
+    <div class="row2">
+        <div>
+            <select id="anne"><option value="">Anne seç</option></select>
+        </div>
+        <div>
+            <select id="baba"><option value="">Baba seç</option></select>
+        </div>
+    </div>
+
+    <label>Hastalık & Durum</label>
+    <div class="row2">
+        <div>
+            <select id="hastalik">
+                <option value="">Hastalık seç</option>
+            </select>
+        </div>
+        <div>
+            <select id="durum">
+                <option value="aktif">Aktif</option>
+                <option value="satildi">Satıldı</option>
+                <option value="olu">Öldü</option>
+                <option value="emziriyor">Emziriyor</option>
+                <option value="kuru">Kuru</option>
+                <option value="kisir">Kısır</option>
+            </select>
+        </div>
+    </div>
+
+    <label>Fotoğraf</label>
+    <label for="foto" class="fotoBtn">📷 Fotoğraf Seç</label>
+    <input type="file" id="foto" accept="image/*">
+    
+    <label>Notlar</label>
+    <textarea id="not" rows="3" placeholder="Ek notlar..."></textarea>
+
+    <input type="hidden" id="duzenlenenID">
+    <button id="ekleGuncelleBtn" onclick="ekleGuncelle()">Ekle</button>
+</div>
+
+<!-- Mesaj Alanı -->
+<div id="mesajAlani"></div>
+
+<!-- Detay Kartı - FORMUN HEMEN ALTINDA -->
+<div id="detayKart" class="scroll-to-detail"></div>
+
+<!-- Hastalık Yönetimi -->
+<div class="card">
+    <h3>Hastalık Yönetimi</h3>
+    <div class="row2">
+        <div><input id="hastalikYeni" placeholder="Yeni hastalık"></div>
+        <div>
+            <button onclick="hastalikEkle()">Ekle</button>
+            <button onclick="hastalikSil()" style="background:#ef5350;">Sil</button>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<!-- Kuzu Listesi -->
+<h3>Kuzu Listesi</h3>
+<input id="aramaKuzu" placeholder="Kuzularda ara..." oninput="filtrele('kuzu')">
+<div id="kuzuListe" class="liste-container"></div>
+
+<hr>
+
+<!-- Koyun Listesi -->
+<h3>Koyun Listesi</h3>
+<input id="aramaKoyun" placeholder="Koyunlarda ara..." oninput="filtrele('koyun')">
+<div id="koyunListe" class="liste-container"></div>
+
+<hr>
+
+<!-- Koç Listesi -->
+<h3>Koç Listesi</h3>
+<input id="aramaKoc" placeholder="Koçlarda ara..." oninput="filtrele('koc')">
+<div id="kocListe" class="liste-container"></div>
+
+<script>
+// Veri depolama
+let kuzular = [];
+let hastaliklar = [];
+let fotoURLGecici = null;
+
+// Mesaj gösterme
+function mesajGoster(tip, mesaj) {
+    const alan = document.getElementById("mesajAlani");
+    alan.innerHTML = `<div class='message ${tip}'>${mesaj}</div>`;
+    setTimeout(() => alan.innerHTML = '', 2000);
+}
+
+// Ana ekleme/güncelleme fonksiyonu
+function ekleGuncelle() {
+    const id = document.getElementById("duzenlenenID").value;
+    const tur = document.getElementById("tur").value;
+    const isim = document.getElementById("isim").value.trim();
+    const dogum = document.getElementById("dogum").value;
+    const cinsiyet = document.getElementById("cinsiyet").value;
+    const anne = document.getElementById("anne").value;
+    const baba = document.getElementById("baba").value;
+    const hastalik = document.getElementById("hastalik").value || '';
+    const durum = document.getElementById("durum").value;
+    const ikizlik = document.getElementById("ikizlik").value;
+    const not = document.getElementById("not").value.trim();
+    const fotoFile = document.getElementById("foto").files[0];
+
+    if (!isim || !dogum) {
+        mesajGoster('error', 'İsim ve doğum tarihi gerekli!');
+        return;
+    }
+
+    let fotoURL = fotoURLGecici;
+    if (fotoFile) {
+        fotoURL = URL.createObjectURL(fotoFile);
+    }
+
+    // İkiz/Üçüz kontrolü
+    let adet = 1;
+    if (ikizlik === 'ikiz') adet = 2;
+    if (ikizlik === 'ucuz') adet = 3;
+
+    if (id) {
+        // Güncelleme
+        const index = kuzular.findIndex(x => x.id == id);
+        if (index !== -1) {
+            kuzular[index] = {
+                id: parseInt(id),
+                tur,
+                isim,
+                dogum,
+                cinsiyet,
+                anneID: anne ? parseInt(anne) : null,
+                babaID: baba ? parseInt(baba) : null,
+                hastalik: hastalik ? [hastalik] : [],
+                durum,
+                ikizlik,
+                not,
+                fotoURL: fotoURL || kuzular[index].fotoURL
+            };
+            mesajGoster('success', 'Kayıt güncellendi!');
+        }
+    } else {
+        // Yeni ekleme
+        for (let i = 0; i < adet; i++) {
+            const yeniIsim = adet > 1 ? `${isim} (${i + 1})` : isim;
+            const yeniKayit = {
+                id: Date.now() + i,
+                tur,
+                isim: yeniIsim,
+                dogum,
+                cinsiyet,
+                anneID: anne ? parseInt(anne) : null,
+                babaID: baba ? parseInt(baba) : null,
+                hastalik: hastalik ? [hastalik] : [],
+                durum: tur === 'koyun' ? durum : 'aktif',
+                ikizlik,
+                not,
+                fotoURL
+            };
+            kuzular.push(yeniKayit);
+        }
+        mesajGoster('success', `${adet} adet kayıt eklendi!`);
+    }
+
+    kaydet();
+    guncelle();
+    formReset();
+}
+
+// Formu sıfırla - İKİZLİK SABİT KALACAK
+function formReset() {
+    document.getElementById("duzenlenenID").value = '';
+    document.getElementById("isim").value = '';
+    document.getElementById("dogum").value = '';
+    document.getElementById("cinsiyet").value = 'erkek';
+    document.getElementById("anne").value = '';
+    document.getElementById("baba").value = '';
+    document.getElementById("hastalik").value = '';
+    document.getElementById("durum").value = 'aktif';
+    document.getElementById("ikizlik").value = 'tek';
+    document.getElementById("not").value = '';
+    document.getElementById("foto").value = '';
+    document.getElementById("ekleGuncelleBtn").textContent = 'Ekle';
+    fotoURLGecici = null;
+    
+    // Tür değişikliği durumu kontrolü
+    turDegisti();
+}
+
+// Düzenleme fonksiyonu - İKİZLİK EKLENDİ
+function duzenle(id) {
+    const kayit = kuzular.find(x => x.id == id);
+    if (!kayit) return;
+
+    document.getElementById("tur").value = kayit.tur;
+    document.getElementById("isim").value = kayit.isim.replace(/\s*\(\d+\)$/, '');
+    document.getElementById("dogum").value = kayit.dogum;
+    document.getElementById("cinsiyet").value = kayit.cinsiyet || 'erkek';
+    document.getElementById("anne").value = kayit.anneID || '';
+    document.getElementById("baba").value = kayit.babaID || '';
+    document.getElementById("hastalik").value = kayit.hastalik?.[0] || '';
+    document.getElementById("durum").value = kayit.durum;
+    document.getElementById("ikizlik").value = kayit.ikizlik || 'tek'; // BU SATIR EKLENDİ
+    document.getElementById("not").value = kayit.not || '';
+    document.getElementById("duzenlenenID").value = kayit.id;
+    document.getElementById("ekleGuncelleBtn").textContent = 'Güncelle';
+    
+    fotoURLGecici = kayit.fotoURL || null;
+    
+    // Tür değişikliği durumu kontrolü
+    turDegisti();
+    
+    // Forma scroll
+    document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Silme fonksiyonu
+function sil(id) {
+    if (confirm('Bu kaydı silmek istediğinize emin misiniz?')) {
+        kuzular = kuzular.filter(x => x.id != id);
+        kaydet();
+        guncelle();
+        detayKapat();
+        mesajGoster('success', 'Kayıt silindi!');
+    }
+}
+
+// Detay kartını gösterme ve otomatik scroll
+function kart(id) {
+    const k = kuzular.find(x => x.id == id);
+    if (!k) return;
+    
+    // Anne bilgisi (kuzu için)
+    let anneBilgi = "";
+    if (k.tur === 'kuzu' && k.anneID) {
+        const anne = kuzular.find(a => a.id == k.anneID);
+        if (anne) {
+            anneBilgi = `<p><b>Annesi:</b> ${anne.isim} (${anne.tur})</p>`;
+        } else {
+            anneBilgi = `<p><b>Annesi:</b> Bilinmiyor</p>`;
+        }
+    }
+    
+    // Baba bilgisi (kuzu için)
+    let babaBilgi = "";
+    if (k.tur === 'kuzu' && k.babaID) {
+        const baba = kuzular.find(a => a.id == k.babaID);
+        if (baba) {
+            babaBilgi = `<p><b>Babası:</b> ${baba.isim} (${baba.tur})</p>`;
+        } else {
+            babaBilgi = `<p><b>Babası:</b> Bilinmiyor</p>`;
+        }
+    }
+    
+    // Yavru bilgileri (sadece koyun için)
+    let yavruBilgi = "";
+    if (k.tur === 'koyun') {
+        const yavrular = kuzular.filter(y => y.anneID == k.id);
+        if (yavrular.length > 0) {
+            yavruBilgi = `<p><b>Yavruları (${yavrular.length} adet):</b> ${yavrular.map(y => y.isim).join(', ')}</p>`;
+        } else {
+            yavruBilgi = `<p><b>Yavruları:</b> Henüz yavrusu yok</p>`;
+        }
+    }
+    
+    // Hastalık bilgisi
+    let hastalikBilgi = "";
+    if (k.hastalik && k.hastalik.length > 0 && k.hastalik[0]) {
+        hastalikBilgi = `<p><b>Hastalık:</b> ${k.hastalik.join(', ')}</p>`;
+    }
+    
+    // Detay kartını oluştur
+    let detayHTML = `
+        <div class='card'>
+            <h3>${k.isim} (${k.tur})</h3>
+            
+            <p><b>Doğum:</b> ${k.dogum}</p>
+            <p><b>Cinsiyet:</b> ${k.cinsiyet}</p>
+            <p><b>İkizlik:</b> ${k.ikizlik}</p>
+            <p><b>Durum:</b> ${k.durum}</p>
+            
+            ${anneBilgi}
+            ${babaBilgi}
+            ${yavruBilgi}
+            ${hastalikBilgi}
+            
+            ${k.not ? `<p><b>Not:</b> ${k.not}</p>` : ''}
+            
+            ${k.fotoURL ? `<img src="${k.fotoURL}" alt="${k.isim}">` : ''}
+            
+            <div class="detay-butonlar">
+                <button class='duzenle-btn' onclick='duzenle(${id})'>Düzenle</button>
+                <button class='sil-btn' onclick='sil(${id})'>Sil</button>
+                <button onclick='detayKapat()'>Kapat</button>
+            </div>
+        </div>
+    `;
+    
+    detayKart.innerHTML = detayHTML;
+    
+    // Otomatik olarak detay kartına scroll yap
+    setTimeout(() => {
+        const detayElement = document.getElementById('detayKart');
+        if (detayElement) {
+            detayElement.scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+    }, 100);
+}
+
+// Detay kartını kapat
+function detayKapat() {
+    document.getElementById("detayKart").innerHTML = '';
+}
+
+// Hastalık ekle
+function hastalikEkle() {
+    const yeniHastalik = document.getElementById("hastalikYeni").value.trim();
+    if (!yeniHastalik) {
+        mesajGoster('error', 'Hastalık adı boş olamaz!');
+        return;
+    }
+    
+    if (!hastaliklar.includes(yeniHastalik)) {
+        hastaliklar.push(yeniHastalik);
+        kaydet();
+        guncelleHastaliklar();
+        document.getElementById("hastalikYeni").value = '';
+        mesajGoster('success', `"${yeniHastalik}" hastalığı eklendi!`);
+    } else {
+        mesajGoster('error', 'Bu hastalık zaten listede var!');
+    }
+}
+
+// Hastalık sil
+function hastalikSil() {
+    const secili = document.getElementById("hastalik").value;
+    if (!secili || secili === '') {
+        mesajGoster('error', 'Silmek için bir hastalık seçin!');
+        return;
+    }
+    
+    if (confirm(`"${secili}" hastalığını silmek istediğinize emin misiniz?`)) {
+        hastaliklar = hastaliklar.filter(h => h !== secili);
+        kaydet();
+        guncelleHastaliklar();
+        mesajGoster('success', `"${secili}" hastalığı silindi!`);
+        
+        // Seçimi sıfırla
+        document.getElementById("hastalik").value = '';
+    }
+}
+
+// Hastalık listesini güncelle
+function guncelleHastaliklar() {
+    const select = document.getElementById("hastalik");
+    const hastalikYeniInput = document.getElementById("hastalikYeni");
+    
+    select.innerHTML = '<option value="">Hastalık seç</option>';
+    
+    hastaliklar.forEach(h => {
+        const option = document.createElement("option");
+        option.value = h;
+        option.textContent = h;
+        select.appendChild(option);
+    });
+    
+    // Eğer sadece bir hastalık varsa, otomatik seç
+    if (hastaliklar.length === 1) {
+        select.value = hastaliklar[0];
+    }
+}
+
+// Ana güncelleme fonksiyonu
+function guncelle() {
+    // Anne ve baba listelerini güncelle
+    const anneSelect = document.getElementById("anne");
+    const babaSelect = document.getElementById("baba");
+    
+    anneSelect.innerHTML = '<option value="">Anne seç</option>';
+    babaSelect.innerHTML = '<option value="">Baba seç</option>';
+    
+    // Koyunları anne listesine ekle (sadece dişi koyunlar)
+    kuzular.filter(k => k.tur === 'koyun' && k.cinsiyet === 'disi').forEach(k => {
+        const option = document.createElement("option");
+        option.value = k.id;
+        option.textContent = `${k.isim} (${k.dogum})`;
+        anneSelect.appendChild(option);
+    });
+    
+    // Koçları baba listesine ekle (sadece erkek koçlar)
+    kuzular.filter(k => k.tur === 'koc' && k.cinsiyet === 'erkek').forEach(k => {
+        const option = document.createElement("option");
+        option.value = k.id;
+        option.textContent = `${k.isim} (${k.dogum})`;
+        babaSelect.appendChild(option);
+    });
+    
+    // Listeleri güncelle
+    guncelleListe('kuzu');
+    guncelleListe('koyun');
+    guncelleListe('koc');
+    
+    // Hastalık listesini güncelle
+    guncelleHastaliklar();
+}
+
+// Liste güncelleme
+function guncelleListe(tur) {
+    const listeDiv = document.getElementById(`${tur}Liste`);
+    const aramaInput = document.getElementById(`arama${tur.charAt(0).toUpperCase() + tur.slice(1)}`);
+    const aramaKelime = aramaInput ? aramaInput.value.toLowerCase() : '';
+    
+    let filtrelenmis = kuzular.filter(k => k.tur === tur);
+    
+    if (aramaKelime) {
+        filtrelenmis = filtrelenmis.filter(k => 
+            k.isim.toLowerCase().includes(aramaKelime) ||
+            (k.not && k.not.toLowerCase().includes(aramaKelime))
+        );
+    }
+    
+    const toplam = filtrelenmis.length;
+    
+    let html = '';
+    
+    if (tur === 'kuzu') {
+        // Kuzularda hem erkek hem dişi sayısı göster
+        const erkekSayisi = filtrelenmis.filter(k => k.cinsiyet === 'erkek').length;
+        const disiSayisi = filtrelenmis.filter(k => k.cinsiyet === 'disi').length;
+        
+        html = `
+            <div class="sayi-karti">
+                <b>Toplam Kuzu:</b> ${toplam} 
+                — <b>Erkek:</b> ${erkekSayisi} 
+                — <b>Dişi:</b> ${disiSayisi}
+            </div>
+        `;
+    } else if (tur === 'koyun') {
+        // Koyunlarda sadece toplam sayı
+        html = `
+            <div class="sayi-karti">
+                <b>Toplam Koyun:</b> ${toplam}
+            </div>
+        `;
+    } else {
+        // Koçlarda sadece toplam sayı
+        html = `
+            <div class="sayi-karti">
+                <b>Toplam Koç:</b> ${toplam}
+            </div>
+        `;
+    }
+    
+    if (filtrelenmis.length === 0) {
+        html += `<div class="liste-item" style="text-align:center; opacity:0.7;">
+                    ${aramaKelime ? 'Aramanıza uygun kayıt bulunamadı' : 'Henüz kayıt yok'}
+                </div>`;
+    } else {
+        filtrelenmis.forEach((k, index) => {
+            let renkClass = '';
+            if (k.durum === 'olu') renkClass = 'olu-renk';
+            else if (k.ikizlik === 'ikiz') renkClass = 'ikiz-renk';
+            else if (k.ikizlik === 'ucuz') renkClass = 'ucuz-renk';
+            
+            // Anne bilgisi (sadece kuzular için)
+            let anneBilgi = '';
+            if (k.tur === 'kuzu' && k.anneID) {
+                const anne = kuzular.find(a => a.id == k.anneID);
+                if (anne) {
+                    anneBilgi = `<br><small>Anne: ${anne.isim}</small>`;
+                }
+            }
+            
+            // Her liste öğesine tıklanınca kart fonksiyonunu çağır
+            html += `
+                <div class='liste-item ${renkClass}' onclick='kart(${k.id})'>
+                    <div>
+                        <strong>#${index + 1} - ${k.isim}</strong>
+                        ${anneBilgi}
+                    </div>
+                    <div style="text-align:right;">
+                        <div>${k.dogum}</div>
+                        <div>${tur === 'kuzu' ? k.cinsiyet : ''}</div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    listeDiv.innerHTML = html;
+}
+
+// Filtreleme fonksiyonu
+function filtrele(tur) {
+    guncelleListe(tur);
+}
+
+// Tür değişikliğinde durum kontrolü
+function turDegisti() {
+    const tur = document.getElementById("tur").value;
+    const durumSelect = document.getElementById("durum");
+    
+    if (tur === 'koyun') {
+        durumSelect.disabled = false;
+        durumSelect.innerHTML = `
+            <option value="aktif">Aktif</option>
+            <option value="satildi">Satıldı</option>
+            <option value="olu">Öldü</option>
+            <option value="emziriyor">Emziriyor</option>
+            <option value="kuru">Kuru</option>
+            <option value="kisir">Kısır</option>
+        `;
+    } else {
+        durumSelect.disabled = true;
+        durumSelect.innerHTML = `
+            <option value="aktif">Aktif</option>
+            <option value="satildi">Satıldı</option>
+            <option value="olu">Öldü</option>
+        `;
+        durumSelect.value = 'aktif';
+    }
+}
+
+// Tema işlemleri
+function temaMenuAc() {
+    const menu = document.getElementById('temaMenu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+
+function temaDegistir(tema) {
+    document.body.className = tema;
+    localStorage.setItem('tema', tema);
+    document.getElementById('temaMenu').style.display = 'none';
+}
+
+// Ayarlar paneli
+function ayarlarGoster() {
+    const panel = document.getElementById("ayarPanel");
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+
+// Veri yedekleme
+function veriYedekle() {
+    const data = {
+        kuzular: kuzular,
+        hastaliklar: hastaliklar,
+        tema: localStorage.getItem('tema') || 'theme-karanlik'
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kuzu_takip_yedek_" + new Date().toISOString().split('T')[0] + ".json";
+    a.click();
+    
+    URL.revokeObjectURL(url);
+    mesajGoster('success', 'Yedek alındı!');
+}
+
+// Veri yükleme
+function veriYukle(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            
+            if (data.kuzular) {
+                kuzular = data.kuzular;
+                localStorage.setItem('kuzular_v2', JSON.stringify(kuzular));
+            }
+            
+            if (data.hastaliklar) {
+                hastaliklar = data.hastaliklar;
+                localStorage.setItem('hastalik_v2', JSON.stringify(hastaliklar));
+            }
+            
+            if (data.tema) {
+                localStorage.setItem('tema', data.tema);
+                document.body.className = data.tema;
+            }
+            
+            guncelle();
+            mesajGoster('success', 'Yedek yüklendi!');
+        } catch (err) {
+            mesajGoster('error', 'Geçersiz dosya formatı!');
+            console.error(err);
+        }
+    };
+    reader.readAsText(file);
+}
+
+// Veri kaydetme
+function kaydet() {
+    localStorage.setItem('kuzular_v2', JSON.stringify(kuzular));
+    localStorage.setItem('hastalik_v2', JSON.stringify(hastaliklar));
+}
+
+// Sayfa yüklendiğinde
+window.onload = function() {
+    // Temayı yükle
+    const tema = localStorage.getItem('tema');
+    if (tema) {
+        document.body.className = tema;
+    }
+    
+    // Verileri yükle
+    const kuzuData = localStorage.getItem('kuzular_v2');
+    const hastalikData = localStorage.getItem('hastalik_v2');
+    
+    if (kuzuData) {
+        kuzular = JSON.parse(kuzuData);
+    }
+    
+    if (hastalikData) {
+        hastaliklar = JSON.parse(hastalikData);
+    }
+    
+    // Tür değişikliği event listener
+    document.getElementById("tur").addEventListener("change", turDegisti);
+    
+    // İlk güncelleme
+    guncelle();
+    turDegisti();
+};
+</script>
+</body>
+</html>
